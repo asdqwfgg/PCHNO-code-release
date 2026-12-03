@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools==75.8.2", "wheel==0.45.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pchno"
+version = "1.0.0"
+description = "Pumping-calibrated harmonic neural operator for hydraulic tomography"
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+dynamic = ["dependencies"]
+
+[project.scripts]
+pchno-train = "scripts.train_fno:main"
+pchno-invert = "scripts.run_inversion:main"
+pchno-smoke = "scripts.smoke:main"
+
+[tool.setuptools]
+packages = ["pchno", "scripts", "baselines"]
+
+[tool.setuptools.package-data]
+pchno = ["configs/*.json"]
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
+
+[tool.ruff]
+line-length = 100

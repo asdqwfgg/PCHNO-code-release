@@ -1,0 +1,996 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "else": {
+        "properties": {
+          "kl": {
+            "required": [
+              "design_rank",
+              "inverse_rank",
+              "inverse_basis_npz_sha256",
+              "design_basis_npz_sha256"
+            ]
+          },
+          "protocol": {
+            "required": [
+              "design_identity_sha256",
+              "frequency_design_id"
+            ]
+          }
+        }
+      },
+      "if": {
+        "properties": {
+          "runtime": {
+            "properties": {
+              "synthetic_fixture": {
+                "const": true
+              }
+            },
+            "required": [
+              "synthetic_fixture"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "kl": {
+            "required": [
+              "candidate_ranks"
+            ]
+          }
+        },
+        "required": [
+          "physical_design_id"
+        ]
+      }
+    }
+  ],
+  "properties": {
+    "defects": {
+      "additionalProperties": false,
+      "properties": {
+        "C0": {
+          "additionalProperties": false,
+          "properties": {
+            "amplitude_error_fraction": {
+              "minimum": 0,
+              "type": "number"
+            },
+            "ar1_rho": {
+              "maximum": 1,
+              "minimum": -1,
+              "type": "number"
+            },
+            "drift_end_to_end_fraction": {
+              "minimum": 0,
+              "type": "number"
+            },
+            "frequency_error_fraction": {
+              "minimum": 0,
+              "type": "number"
+            },
+            "gap_low_periods": {
+              "minimum": 0,
+              "type": "number"
+            },
+            "head_noise_fraction": {
+              "minimum": 0,
+              "type": "number"
+            },
+            "phase_error_rad": {
+              "minimum": 0,
+              "type": "number"
+            },
+            "pump_noise_fraction": {
+              "minimum": 0,
+              "type": "number"
+            },
+            "random_missing_fraction": {
+              "minimum": 0,
+              "type": "number"
+            },
+            "timestamp_jitter_dt": {
+              "minimum": 0,
+              "type": "number"
+            }
+          },
+          "required": [
+            "amplitude_error_fraction",
+            "ar1_rho",
+            "drift_end_to_end_fraction",
+            "frequency_error_fraction",
+            "gap_low_periods",
+            "head_noise_fraction",
+            "phase_error_rad",
+            "pump_noise_fraction",
+            "random_missing_fraction",
+            "timestamp_jitter_dt"
+          ],
+          "type": "object"
+        },
+        "C1": {
+          "additionalProperties": false,
+          "properties": {
+            "amplitude_error_fraction": {
+              "minimum": 0,
+              "type": "number"
+            },
+            "ar1_rho": {
+              "maximum": 1,
+              "minimum": -1,
+              "type": "number"
+            },
+            "drift_end_to_end_fraction": {
+              "minimum": 0,
+              "type": "number"
+            },
+            "frequency_error_fraction": {
+              "minimum": 0,
+              "type": "number"
+            },
+            "gap_low_periods": {
+              "minimum": 0,
+              "type": "number"
+            },
+            "head_noise_fraction": {
+              "minimum": 0,
+              "type": "number"
+            },
+            "phase_error_rad": {
+              "minimum": 0,
+              "type": "number"
+            },
+            "pump_noise_fraction": {
+              "minimum": 0,
+              "type": "number"
+            },
+            "random_missing_fraction": {
+              "minimum": 0,
+              "type": "number"
+            },
+            "timestamp_jitter_dt": {
+              "minimum": 0,
+              "type": "number"
+            }
+          },
+          "required": [
+            "amplitude_error_fraction",
+            "ar1_rho",
+            "drift_end_to_end_fraction",
+            "frequency_error_fraction",
+            "gap_low_periods",
+            "head_noise_fraction",
+            "phase_error_rad",
+            "pump_noise_fraction",
+            "random_missing_fraction",
+            "timestamp_jitter_dt"
+          ],
+          "type": "object"
+        },
+        "C2": {
+          "additionalProperties": false,
+          "properties": {
+            "amplitude_error_fraction": {
+              "minimum": 0,
+              "type": "number"
+            },
+            "ar1_rho": {
+              "maximum": 1,
+              "minimum": -1,
+              "type": "number"
+            },
+            "drift_end_to_end_fraction": {
+              "minimum": 0,
+              "type": "number"
+            },
+            "frequency_error_fraction": {
+              "minimum": 0,
+              "type": "number"
+            },
+            "gap_low_periods": {
+              "minimum": 0,
+              "type": "number"
+            },
+            "head_noise_fraction": {
+              "minimum": 0,
+              "type": "number"
+            },
+            "phase_error_rad": {
+              "minimum": 0,
+              "type": "number"
+            },
+            "pump_noise_fraction": {
+              "minimum": 0,
+              "type": "number"
+            },
+            "random_missing_fraction": {
+              "minimum": 0,
+              "type": "number"
+            },
+            "timestamp_jitter_dt": {
+              "minimum": 0,
+              "type": "number"
+            }
+          },
+          "required": [
+            "amplitude_error_fraction",
+            "ar1_rho",
+            "drift_end_to_end_fraction",
+            "frequency_error_fraction",
+            "gap_low_periods",
+            "head_noise_fraction",
+            "phase_error_rad",
+            "pump_noise_fraction",
+            "random_missing_fraction",
+            "timestamp_jitter_dt"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "C0",
+        "C1",
+        "C2"
+      ],
+      "type": "object"
+    },
+    "frequency_design": {
+      "additionalProperties": false,
+      "properties": {
+        "high": {
+          "type": "number"
+        },
+        "low": {
+          "type": "number"
+        },
+        "mid": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "high",
+        "low",
+        "mid"
+      ],
+      "type": "object"
+    },
+    "inversion": {
+      "additionalProperties": false,
+      "properties": {
+        "adam_learning_rate": {
+          "type": "number"
+        },
+        "adam_steps": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "lbfgs_learning_rate": {
+          "type": "number"
+        },
+        "lbfgs_steps": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "normalized_gradient_tolerance": {
+          "type": "number"
+        },
+        "relative_objective_tolerance": {
+          "type": "number"
+        },
+        "stopping_window": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "adam_learning_rate",
+        "adam_steps",
+        "lbfgs_learning_rate",
+        "lbfgs_steps",
+        "normalized_gradient_tolerance",
+        "relative_objective_tolerance",
+        "stopping_window"
+      ],
+      "type": "object"
+    },
+    "kl": {
+      "additionalProperties": false,
+      "properties": {
+        "candidate_ranks": {
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "design_basis_npz_sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        },
+        "design_rank": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "inverse_basis_npz_sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        },
+        "inverse_rank": {
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [],
+      "type": "object"
+    },
+    "likelihood": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "local_support": {
+      "additionalProperties": false,
+      "properties": {
+        "frequency_ratio": {
+          "type": "number"
+        },
+        "selection_seed": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "version": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "frequency_ratio",
+        "selection_seed",
+        "version"
+      ],
+      "type": "object"
+    },
+    "method": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "model": {
+      "additionalProperties": false,
+      "properties": {
+        "fno": {
+          "additionalProperties": false,
+          "properties": {
+            "depth": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "modes_x": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "modes_y": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "padding_x": {
+              "items": {
+                "type": "number"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            "padding_y": {
+              "items": {
+                "type": "number"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            "projection_width": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "width": {
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "depth",
+            "modes_x",
+            "modes_y",
+            "padding_x",
+            "padding_y",
+            "projection_width",
+            "width"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "fno"
+      ],
+      "type": "object"
+    },
+    "physical_design_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "physics": {
+      "additionalProperties": false,
+      "properties": {
+        "boundaries": {
+          "additionalProperties": false,
+          "properties": {
+            "bottom": {
+              "additionalProperties": false,
+              "properties": {
+                "type": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "value": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "type",
+                "value"
+              ],
+              "type": "object"
+            },
+            "left": {
+              "additionalProperties": false,
+              "properties": {
+                "type": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "value": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "type",
+                "value"
+              ],
+              "type": "object"
+            },
+            "right": {
+              "additionalProperties": false,
+              "properties": {
+                "type": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "value": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "type",
+                "value"
+              ],
+              "type": "object"
+            },
+            "top": {
+              "additionalProperties": false,
+              "properties": {
+                "type": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "value": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "type",
+                "value"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "bottom",
+            "left",
+            "right",
+            "top"
+          ],
+          "type": "object"
+        },
+        "domain": {
+          "additionalProperties": false,
+          "properties": {
+            "length_x": {
+              "type": "number"
+            },
+            "length_y": {
+              "type": "number"
+            },
+            "nx": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "ny": {
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "length_x",
+            "length_y",
+            "nx",
+            "ny"
+          ],
+          "type": "object"
+        },
+        "observations": {
+          "additionalProperties": false,
+          "properties": {
+            "candidate_networks": {
+              "additionalProperties": {
+                "additionalProperties": false,
+                "properties": {
+                  "azimuth_offsets_deg": {
+                    "items": {
+                      "type": "number"
+                    },
+                    "minItems": 1,
+                    "type": "array"
+                  },
+                  "radii_m": {
+                    "items": {
+                      "type": "number"
+                    },
+                    "minItems": 1,
+                    "type": "array"
+                  },
+                  "wells_per_ring": {
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "azimuth_offsets_deg",
+                  "radii_m",
+                  "wells_per_ring"
+                ],
+                "type": "object"
+              },
+              "minProperties": 1,
+              "type": "object"
+            },
+            "selected_network": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "candidate_networks",
+            "selected_network"
+          ],
+          "type": "object"
+        },
+        "pumping": {
+          "additionalProperties": false,
+          "properties": {
+            "protocol": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "rate_m3s": {
+              "type": "number"
+            },
+            "sign": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "well_id": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "x": {
+              "type": "number"
+            },
+            "y": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "rate_m3s",
+            "well_id",
+            "x",
+            "y"
+          ],
+          "type": "object"
+        },
+        "regional_domain": {
+          "additionalProperties": false,
+          "properties": {
+            "outer_cell_width_max_m": {
+              "type": "number"
+            },
+            "outer_dirichlet_perturbation_head": {
+              "type": "number"
+            },
+            "outer_growth_ratio_max": {
+              "type": "number"
+            },
+            "roi_cells": {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            "roi_length_m": {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            "selected_boundary_delta_multiplier": {
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "outer_dirichlet_perturbation_head",
+            "outer_cell_width_max_m",
+            "outer_growth_ratio_max",
+            "selected_boundary_delta_multiplier"
+          ],
+          "type": "object"
+        },
+        "scene_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "storage_coefficient": {
+          "type": "number"
+        },
+        "thickness_m": {
+          "exclusiveMinimum": 0,
+          "type": "number"
+        },
+        "transmissivity": {
+          "additionalProperties": false,
+          "properties": {
+            "corr_len_m": {
+              "type": "number"
+            },
+            "covariance": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "field": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "hydraulic_conductivity_reference_m_s": {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            "mean": {
+              "type": "number"
+            },
+            "reference_m2s": {
+              "type": "number"
+            },
+            "specific_storage_per_m": {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            "unit_convention": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "unit_source_note": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "variance": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "corr_len_m",
+            "covariance",
+            "mean",
+            "reference_m2s",
+            "unit_convention",
+            "variance"
+          ],
+          "type": "object"
+        },
+        "units": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "boundaries",
+        "domain",
+        "observations",
+        "pumping",
+        "regional_domain",
+        "scene_id",
+        "storage_coefficient",
+        "transmissivity"
+      ],
+      "type": "object"
+    },
+    "protocol": {
+      "additionalProperties": false,
+      "properties": {
+        "declared_head_noise_fraction": {
+          "type": "number"
+        },
+        "declared_pump_noise_fraction": {
+          "type": "number"
+        },
+        "design_identity_sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        },
+        "frequency_design_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "inverse_panel_count": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "joint_conditions": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "new_source_conditions": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "numerical_map_conditions": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "optimizer_development_count": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "single_tone_condition": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "validation_frequency_ratios": {
+          "items": {
+            "type": "number"
+          },
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "declared_head_noise_fraction",
+        "declared_pump_noise_fraction",
+        "inverse_panel_count",
+        "optimizer_development_count",
+        "joint_conditions",
+        "numerical_map_conditions",
+        "single_tone_condition",
+        "validation_frequency_ratios"
+      ],
+      "type": "object"
+    },
+    "record_contract": {
+      "additionalProperties": false,
+      "properties": {
+        "defect_version": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "observation_model": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "p3_seed_index": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "time_semantics": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "defect_version",
+        "observation_model",
+        "p3_seed_index",
+        "time_semantics"
+      ],
+      "type": "object"
+    },
+    "runtime": {
+      "additionalProperties": false,
+      "properties": {
+        "implementation_only": {
+          "type": "boolean"
+        },
+        "seed": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "synthetic_fixture": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "seed"
+      ],
+      "type": "object"
+    },
+    "schema_version": {
+      "const": 2
+    },
+    "splits": {
+      "additionalProperties": false,
+      "properties": {
+        "dev": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "seed_namespace": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "test": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "train_max": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "val": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "train_max",
+        "val",
+        "dev",
+        "test",
+        "seed_namespace"
+      ],
+      "type": "object"
+    },
+    "time": {
+      "additionalProperties": false,
+      "properties": {
+        "selected_analysis_cycles": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "selected_fastest_period_samples": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "selected_analysis_cycles",
+        "selected_fastest_period_samples"
+      ],
+      "type": "object"
+    },
+    "training": {
+      "additionalProperties": false,
+      "properties": {
+        "adequacy": {
+          "additionalProperties": false,
+          "properties": {
+            "median_full_field_unseen": {
+              "type": "number"
+            },
+            "median_well_unseen": {
+              "type": "number"
+            },
+            "q95_well_unseen": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "median_full_field_unseen",
+            "median_well_unseen",
+            "q95_well_unseen"
+          ],
+          "type": "object"
+        },
+        "batch_size": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "early_stopping_patience": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "epochs": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "gradient_clip_norm": {
+          "type": "number"
+        },
+        "learning_rate": {
+          "type": "number"
+        },
+        "num_workers": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "scheduler_factor": {
+          "type": "number"
+        },
+        "scheduler_patience": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "source_mask_radius_cells": {
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "weight_decay": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "adequacy",
+        "batch_size",
+        "early_stopping_patience",
+        "epochs",
+        "gradient_clip_norm",
+        "learning_rate",
+        "num_workers",
+        "scheduler_factor",
+        "scheduler_patience",
+        "source_mask_radius_cells",
+        "weight_decay"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "defects",
+    "frequency_design",
+    "inversion",
+    "kl",
+    "likelihood",
+    "local_support",
+    "method",
+    "model",
+    "physics",
+    "runtime",
+    "time",
+    "training",
+    "schema_version",
+    "splits",
+    "protocol",
+    "record_contract"
+  ],
+  "title": "PCHNO configuration",
+  "type": "object"
+}

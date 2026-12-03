@@ -1,0 +1,205 @@
+{
+  "defects": {
+    "C0": {
+      "amplitude_error_fraction": 0,
+      "ar1_rho": 0,
+      "drift_end_to_end_fraction": 0,
+      "frequency_error_fraction": 0,
+      "gap_low_periods": 0,
+      "head_noise_fraction": 0,
+      "phase_error_rad": 0,
+      "pump_noise_fraction": 0,
+      "random_missing_fraction": 0,
+      "timestamp_jitter_dt": 0
+    },
+    "C1": {
+      "amplitude_error_fraction": 0,
+      "ar1_rho": 0,
+      "drift_end_to_end_fraction": 0,
+      "frequency_error_fraction": 0,
+      "gap_low_periods": 0,
+      "head_noise_fraction": 0,
+      "phase_error_rad": 0,
+      "pump_noise_fraction": 0,
+      "random_missing_fraction": 0,
+      "timestamp_jitter_dt": 0
+    },
+    "C2": {
+      "amplitude_error_fraction": 0,
+      "ar1_rho": 0,
+      "drift_end_to_end_fraction": 0,
+      "frequency_error_fraction": 0,
+      "gap_low_periods": 0,
+      "head_noise_fraction": 0,
+      "phase_error_rad": 0,
+      "pump_noise_fraction": 0,
+      "random_missing_fraction": 0,
+      "timestamp_jitter_dt": 0
+    }
+  },
+  "frequency_design": {
+    "high": 0.83,
+    "low": 0.32,
+    "mid": 0.55
+  },
+  "inversion": {
+    "adam_learning_rate": 0.05,
+    "adam_steps": 1,
+    "lbfgs_learning_rate": 1.0,
+    "lbfgs_steps": 1,
+    "normalized_gradient_tolerance": 0.0001,
+    "relative_objective_tolerance": 1e-06,
+    "stopping_window": 3
+  },
+  "kl": {
+    "candidate_ranks": [
+      3
+    ]
+  },
+  "likelihood": "TRANSFER_RESIDUAL_FIXED_REFERENCE",
+  "local_support": {
+    "frequency_ratio": 1.02,
+    "selection_seed": 31,
+    "version": 1
+  },
+  "method": "PCHNO_3CHANNEL_FIXED_RSTAR_MAP",
+  "model": {
+    "fno": {
+      "depth": 2,
+      "modes_x": 2,
+      "modes_y": 2,
+      "padding_x": [
+        0.5,
+        0.5
+      ],
+      "padding_y": [
+        0.5,
+        0.5
+      ],
+      "projection_width": 6,
+      "width": 4
+    }
+  },
+  "physical_design_id": "SYNTHETIC_DESIGN",
+  "physics": {
+    "boundaries": {
+      "bottom": {
+        "type": "dirichlet",
+        "value": 0.0
+      },
+      "left": {
+        "type": "dirichlet",
+        "value": 0.0
+      },
+      "right": {
+        "type": "dirichlet",
+        "value": 0.0
+      },
+      "top": {
+        "type": "dirichlet",
+        "value": 0.0
+      }
+    },
+    "domain": {
+      "length_x": 8.0,
+      "length_y": 8.0,
+      "nx": 8,
+      "ny": 8
+    },
+    "observations": {
+      "candidate_networks": {
+        "SYNTHETIC_RING": {
+          "azimuth_offsets_deg": [
+            10.0
+          ],
+          "radii_m": [
+            1.5
+          ],
+          "wells_per_ring": 3
+        }
+      },
+      "selected_network": "SYNTHETIC_RING"
+    },
+    "pumping": {
+      "rate_m3s": 0.3,
+      "well_id": "SOURCE",
+      "x": 4.0,
+      "y": 4.0
+    },
+    "regional_domain": {
+      "outer_cell_width_max_m": 2.0,
+      "outer_dirichlet_perturbation_head": 0.0,
+      "outer_growth_ratio_max": 1.5,
+      "selected_boundary_delta_multiplier": 2
+    },
+    "scene_id": "SYNTHETIC_GRID",
+    "storage_coefficient": 0.2,
+    "transmissivity": {
+      "corr_len_m": 1.2,
+      "covariance": "exponential",
+      "mean": 0.1,
+      "reference_m2s": 0.2,
+      "unit_convention": "UNIT_CONVENTION_VERIFIED",
+      "variance": 0.16
+    }
+  },
+  "protocol": {
+    "declared_head_noise_fraction": 0.02,
+    "declared_pump_noise_fraction": 0.015,
+    "inverse_panel_count": 1,
+    "joint_conditions": [
+      "C0",
+      "C1",
+      "C2"
+    ],
+    "numerical_map_conditions": [
+      "C0"
+    ],
+    "optimizer_development_count": 0,
+    "single_tone_condition": "C0",
+    "validation_frequency_ratios": [
+      0.993,
+      1.007
+    ]
+  },
+  "record_contract": {
+    "defect_version": "synthetic-v1",
+    "observation_model": "synthetic-observation",
+    "p3_seed_index": 4,
+    "time_semantics": "synthetic-periodic"
+  },
+  "runtime": {
+    "implementation_only": true,
+    "seed": 31,
+    "synthetic_fixture": true
+  },
+  "schema_version": 2,
+  "splits": {
+    "dev": 1,
+    "seed_namespace": "synthetic-splits",
+    "test": 1,
+    "train_max": 1,
+    "val": 1
+  },
+  "time": {
+    "selected_analysis_cycles": 1,
+    "selected_fastest_period_samples": 16
+  },
+  "training": {
+    "adequacy": {
+      "median_full_field_unseen": 0.03,
+      "median_well_unseen": 0.03,
+      "q95_well_unseen": 0.05
+    },
+    "batch_size": 4,
+    "early_stopping_patience": 40,
+    "epochs": 2,
+    "gradient_clip_norm": 1.0,
+    "learning_rate": 0.001,
+    "num_workers": 0,
+    "scheduler_factor": 0.5,
+    "scheduler_patience": 10,
+    "source_mask_radius_cells": 1,
+    "weight_decay": 0.0
+  }
+}
