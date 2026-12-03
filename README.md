@@ -47,8 +47,3 @@ has no confirmed forcing-adequacy rejection threshold in the current protocol.
 
 Formal data, pretrained checkpoints, frozen basis arrays and private
 experiment configurations are external inputs.
-
-## Version and citation
-
-Cite the PCHNO software repository and tag v1.0.0 when referring to this
-implementation. A separate software license has not been granted.
